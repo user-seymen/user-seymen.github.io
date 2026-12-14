@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gaming Netwerk — Status &amp; Incident Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Gaming Netwerk — Status &amp; Incident Dashboard</h1>
+    <p>Live status van servers, matchmaking en netwerkdiensten</p>
+  </header>
+
+  <nav>
+    <a href="#status">Status</a>
+    <a href="#incident">Incident Tijdlijn</a>
+    <a href="#hardware">Hardware</a>
+    <a href="#melding">Storing melden</a>
+  </nav>
+
+  <main>
+    <section id="status">
+      <h2>Kerndiensten</h2>
+
+      <article class="service-card">
+        <h3>Login &amp; Authenticatie</h3>
+        <span class="badge online">Online</span>
+        <p class="tech-code">Cluster: AUTH-EU-01 | Ping: 14 ms</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Matchmaking EU-West</h3>
+        <span class="badge maintenance">Onderhoud / Vertraging</span>
+        <p class="tech-code">Pool: MM-EUW-03 | Ping: 148 ms</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Matchmaking EU-North</h3>
+        <span class="badge online">Online</span>
+        <p class="tech-code">Pool: MM-EUN-01 | Ping: 21 ms</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Dedicated Game Servers</h3>
+        <span class="badge offline">Offline</span>
+        <p class="tech-code">Foutcode: HTTP 503 | Node: GS-EUW-12</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Voice Chat</h3>
+        <span class="badge online">Online</span>
+        <p class="tech-code">Relay: VC-SFU-02 | Ping: 16 ms</p>
+      </article>
+
+      <article class="service-card">
+        <h3>In-game Store &amp; Inventory</h3>
+        <span class="badge maintenance">Onderhoud / Vertraging</span>
+        <p class="tech-code">Database: INV-DB-02 | Latency: 210 ms</p>
+      </article>
+
+      <article class="service-card">
+        <h3>Anti-Cheat Service</h3>
+        <span class="badge online">Online</span>
+        <p class="tech-code">Daemon: AC-GUARD-01 | Ping: 9 ms</p>
+      </article>
+    </section>
+
+    <section id="incident">
+      <h2>Incident Tijdlijn &amp; Systeem-logs</h2>
+      <section id="hardware">
+  <h2>Hardware &amp; Architectuur</h2>
+
+  <div class="hardware-grid">
+    <article class="server-card">
+      <img src="images/server-rack.jpg" alt="Server rack met game-nodes in het datacenter">
+      <h3>Game Server Racks</h3>
+      <span class="badge offline">Offline (GS-EUW-12)</span>
+      <p class="tech-code">Rack: EUW-R04 | IP: 10.42.18.12</p>
+    </article>
+
+    <article class="server-card">
+      <img src="images/network-switch.jpg" alt="Netwerkswitches en glasvezelbekabeling">
+      <h3>Core Netwerkswitches</h3>
+      <span class="badge maintenance">Vertraging (MM-EUW-03)</span>
+      <p class="tech-code">Switch: SW-CORE-01 | 100GbE Uplinks</p>
+    </article>
+
+    <article class="server-card">
+      <img src="images/datacenter.jpg" alt="Datacenter hal met koeling en serverrijen">
+      <h3>Datacenter Amsterdam &amp; Frankfurt</h3>
+      <span class="badge online">Online</span>
+      <p class="tech-code">Tier-III Facility | Redundante stroom</p>
+    </article>
+  </div>
+</section>
+    
+
+    <section id="hardware">
+      <h2>Hardware &amp; Architectuur</h2>
+      <div class="hardware-grid">
+    <article class="server-card">
+      <img src="images/server-rack.jpg.jpg" alt="Server rack met game-nodes in het datacenter">
+      <h3>Game Server Racks</h3>
+      <span class="badge offline">Offline (GS-EUW-12)</span>
+      <p class="tech-code">Rack: EUW-R04 | IP: 10.42.18.12</p>
+    </article>
+
+    <article class="server-card">
+      <img src="images/network-switch.jpg.avif" alt="Netwerkswitches en glasvezelbekabeling">
+      <h3>Core Netwerkswitches</h3>
+      <span class="badge maintenance">Vertraging (MM-EUW-03)</span>
+      <p class="tech-code">Switch: SW-CORE-01 | 100GbE Uplinks</p>
+    </article>
+
+    <article class="server-card">
+      <img src="images/datacenter.jpg.jpg" alt="Datacenter hal met koeling en serverrijen">
+      <h3>Datacenter Amsterdam &amp; Frankfurt</h3>
+      <span class="badge online">Online</span>
+      <p class="tech-code">Tier-III Facility | Redundante stroom</p>
+    </article>
+  </div>
+    </section>
+
+    <section id="melding">
+      <h2>Meld een Storing</h2>
+      <form class="incident-form">
+    <div class="form-group">
+      <label for="service">Getroffen dienst</label>
+      <select id="service" name="service">
+        <option value="dedicated-servers">Dedicated Game Servers (GS-EUW-12)</option>
+        <option value="matchmaking-euw">Matchmaking EU-West (MM-EUW-03)</option>
+        <option value="store-inventory">In-game Store &amp; Inventory (INV-DB-02)</option>
+        <option value="login-auth">Login &amp; Authenticatie</option>
+        <option value="voice-chat">Voice Chat</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="email">E-mailadres</label>
+      <input type="email" id="email" name="email" placeholder="speler@voorbeeld.nl" required>
+    </div>
+
+    <div class="form-group">
+      <label for="details">Foutmelding of uitleg</label>
+      <textarea id="details" name="details" rows="4" placeholder="Beschrijf wat er misgaat, je foutcode (zoals HTTP 503) of je ping..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Verzenden</button>
+      <button type="reset" class="btn-secondary">Wissen</button>
+    </div>
+  </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Gaming Netwerk NOC</p>
+  </footer>
+</body>
+</html>
